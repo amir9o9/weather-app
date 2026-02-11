@@ -96,14 +96,13 @@ function Card() {
 
     
   return (
-    <div className={`${poppinsFont.className} text[min(10vw,70px)] m-auto mt-20 pt-[25px] pb-[25px] max-w-[470px] w-90 rounded-[17px] bg-linear-65 from-purple-500 to-pink-500
-        border-box    
+    <section className={`${poppinsFont.className} card text[min(10vw,70px)] m-auto mt-20 pt-[25px] pb-[25px] max-w-[470px] w-90 rounded-2xl
         [@media(max-width:470px)]:max-w-[370px]
         [@media(max-width:470px)]:pt-3
         [@media(max-width:470px)]:pb-3
         [@media(max-width:470px)]:px-2
     `}>
-{/* search */}
+        {/* search */}
         <div  className={`search flex items-center justify-center`}>
             <input type="text" ref={inputRef} placeholder='Enter city name' spellCheck='false' className='
              bg-white outline-none p-3 pl-5 rounded-full text-black'/>
@@ -117,11 +116,11 @@ function Card() {
             </button>
         </div>
 
-{/* error */}
+        {/* error */}
         <div className={`error w-90 text-left ml-[25px] ${errorStatus == "error"? `block` : `hidden`}`} >
             <p className='text-white'>⚠️ Invalid city name</p>
         </div>
-{/* weather */}
+        {/* weather */}
         <div className={`weather m-auto flex-col justify-center text-[#fff]  w-75 ${errorStatus =="ok"?`block` : `hidden`}`}>
             <Image
                     src={`${weatherIcon}`}
@@ -156,7 +155,7 @@ function Card() {
                         src="/wind.png"
                         width={35}
                         height={35}
-                        alt=""
+                        alt="wind"
                     />
                     <div  className='ml-[10px]'>
                         <p className="wind">{wind}</p>
@@ -165,7 +164,7 @@ function Card() {
                 </div>
             </div>
         </div>
-    </div>
+    </section>
   )
 }
 
